@@ -7,7 +7,8 @@ Yeah.  So if you wanted to monitor Google Drive on Linux using a FUSE program, t
 But let's say you wanted to do this anyway.  Mount up `~/gdrive` on Linux using the OCaml Fuse program.
 Run imaginary on port 9000 (in the README).  Mount up your nas on `/media/nas`.  Now files will be converted to jpeg and put in `processed`.
 
-`default_url = "http://localhost:9000"
+```
+default_url = "http://localhost:9000"
 
 watch "/media/nas/tmp/dropbox" {
   action "imaginary" {
@@ -16,7 +17,8 @@ watch "/media/nas/tmp/dropbox" {
       path = "/convert?type=jpeg"
     }
   }
-}`
+}
+```
 
 But file renaming (wildcards) isn't implemented yet.  So you'll have a .png file that is actually a .jpg.  :(
 Wildcard is coming!
